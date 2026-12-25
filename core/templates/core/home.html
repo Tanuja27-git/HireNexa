@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireNexa | Find Your Dream Job</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #172554;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .signup {
+            background: #2563eb;
+            padding: 10px 18px;
+            border-radius: 5px;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: white;
+            color: #1d4ed8;
+            padding: 13px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* SEARCH */
+        .search-section {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .search-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            padding: 13px;
+            width: 250px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #1d4ed8;
+        }
+
+        /* STATS */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            min-width: 180px;
+        }
+
+        .stat-box h2 {
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        /* JOBS */
+        .jobs-section {
+            padding: 55px 8%;
+            text-align: center;
+            min-height: 350px;
+        }
+
+        .jobs-section h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .job-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .job-card h3 {
+            color: #1d4ed8;
+            margin-bottom: 15px;
+        }
+
+        .job-card p {
+            margin-bottom: 12px;
+            color: #475569;
+        }
+
+        .job-card button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .job-card button:hover {
+            background: #1d4ed8;
+        }
+
+        #noResults {
+            display: none;
+            margin-top: 25px;
+            color: #dc2626;
+        }
+
+        /* ABOUT */
+        .about-section {
+            padding: 60px 12%;
+            text-align: center;
+            background: #eaf1ff;
+        }
+
+        .about-section h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        .about-section p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #475569;
+        }
+
+        /* DEVELOPER */
+        .developer-section {
+            padding: 60px 12%;
+            text-align: center;
+        }
+
+        .developer-section h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .developer-card {
+            max-width: 750px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .developer-card h3 {
+            color: #2563eb;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .developer-card h4 {
+            margin-bottom: 20px;
+            color: #64748b;
+        }
+
+        .developer-card p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        .developer-skills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .developer-skills span {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #172554;
+            color: white;
+            padding: 45px 8% 15px;
+            margin-top: 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-box h3 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: #60a5fa;
+        }
+
+        .footer-box p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #dbeafe;
+            margin-bottom: 8px;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-box ul li a {
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-box ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #475569;
+            margin-top: 35px;
+            padding-top: 18px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .job-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .job-container,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                text-align: center;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .stat-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">HireNexa</div>
+
+        <ul>
+            <li><a href="{% url 'home' %}#top">Home</a></li>
+            <li><a href="{% url 'home' %}#jobs">Find Jobs</a></li>
+            <li><a href="{% url 'home' %}#about">About Us</a></li>
+            <li><a href="{% url 'home' %}#contact">Contact</a></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}" class="signup">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Find Your Dream Job With HireNexa</h1>
+        <p>Discover opportunities. Connect with companies. Build your future.</p>
+        <a href="{% url 'home' %}#jobs">Explore Jobs</a>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <h2>Search For Your Next Opportunity</h2>
+
+        <div class="search-box">
+            <input type="text" id="keyword" placeholder="Job title or keyword">
+            <input type="text" id="location" placeholder="Location">
+            <button type="button" onclick="searchJobs()">Search</button>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stat-box">
+            <h2>5k+</h2>
+            <p>Job Opportunities</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>500+</h2>
+            <p>Companies</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>10k+</h2>
+            <p>Job Seekers</p>
+        </div>
+    </section>
+
+    <!-- JOBS -->
+    <section class="jobs-section" id="jobs">
+        <h2>Latest Job Opportunities</h2>
+
+        <div class="job-container" id="jobContainer">
+
+            <div class="job-card">
+                <h3>Software Developer</h3>
+                <p>Company: Tech Solutions</p>
+                <p>Location: Dehradun</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Web Developer</h3>
+                <p>Company: Digital World</p>
+                <p>Location: Haldwani</p>
+                <p>Experience: 0-1 Years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Data Analyst</h3>
+                <p>Company: Data Tech</p>
+                <p>Location: Delhi</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Python Developer</h3>
+                <p>Company: CodeTech Solutions</p>
+                <p>Location: Haldwani</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Frontend Developer</h3>
+                <p>Company: WebCraft Technologies</p>
+                <p>Location: Dehradun</p>
+                <p>Experience: 0-1 Years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Backend Developer</h3>
+                <p>Company: NextGen Software</p>
+                <p>Location: Delhi</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Java Developer</h3>
+                <p>Company: TechBridge Pvt. Ltd.</p>
+                <p>Location: Noida</p>
+                <p>Experience: 0-1 Years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>UI/UX Designer</h3>
+                <p>Company: Creative Minds</p>
+                <p>Location: Bangalore</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Python Django Developer</h3>
+                <p>Company: Digital Solutions</p>
+                <p>Location: Haldwani</p>
+                <p>Experience: 0-1 Years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Software Tester</h3>
+                <p>Company: Quality Tech</p>
+                <p>Location: Gurgaon</p>
+                <p>Experience: 2 year</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Data Entry Operator</h3>
+                <p>Company: Smart Office Solutions</p>
+                <p>Location: Almora</p>
+                <p>Experience: Fresher</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Full Stack Developer</h3>
+                <p>Company: Innovate Web</p>
+                <p>Location: Remote</p>
+                <p>Experience: 0-1 Years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+            <div class="job-card">
+                <h3>Computer Operator</h3>
+                <p>Company: Digital Office</p>
+                <p>Location: Rudrapur</p>
+                <p>Experience: 3 years</p>
+                <button type="button" onclick="window.location.href='{% url 'login' %}'">Apply Now</button>
+            </div>
+
+        </div>
+
+        <p id="noResults">No matching jobs found. Try another search.</p>
+    </section>
+
+    <!-- ABOUT HIRENEXA -->
+    <section class="about-section" id="about">
+        <h2>About HireNexa</h2>
+
+        <p>
+            HireNexa is a recruitment platform designed to connect
+            talented candidates with the right companies.
+            Goal is to make the recruitment process smarter,
+            faster and easier.
+            Believeing that every individual deserves the right
+            opportunity to build a successful career.
+        </p>
+    </section>
+
+    <!-- ABOUT DEVELOPER -->
+    <section class="developer-section">
+        <h2>About the Developer</h2>
+        <div class="developer-card">
+            <h3>Tanuja Singwal</h3>
+            <p>
+                I am a Computer Science and Engineering diploma holder with a strong interest <br>
+                in software development.
+                HireNexa is a project driven by my vision to simplify
+                the recruitment process by connecting talented
+                candidates with suitable career opportunities.
+            </p>
+            <p>
+                Through this initiative, I aim to combine technology,
+                innovation and user-friendly design to create a
+                smarter recruitment experience.
+            </p>
+
+            <div class="developer-skills">
+                <span>HTML & CSS</span>
+                <span>JavaScript</span>
+                <span>Python</span>
+                <span>Django</span>
+                <span>Web Development</span>
+                <span>Problem Solving</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <h3>HireNexa</h3>
+                <p>
+                    Connecting Talent With Opportunity.
+                    We aim to make job searching and recruitment
+                    easier, smarter and faster.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}#top">Home</a></li>
+                    <li><a href="{% url 'home' %}#jobs">Find Jobs</a></li>
+                    <li><a href="{% url 'home' %}#about">About Us</a></li>
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'register' %}">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h3>Get in Touch</h3>
+                <p>Phone: +91 9876534321</p>
+                <p>Location: Uttarakhand, India</p>
+                <p>We would love to hear from you!</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>About Developer</h3>
+                <p>Tanuja Singwal</p>
+                <p>Founder & Developer – HireNexa</p>
+                <p>Designed with passion and creativity.</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 HireNexa | All Rights Reserved.</p>
+            <p>Made by Tanuja Singwal</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function searchJobs() {
+
+            const keyword = document.getElementById("keyword").value.toLowerCase().trim();
+            const location = document.getElementById("location").value.toLowerCase().trim();
+
+            const jobCards = document.querySelectorAll(".job-card");
+            const noResults = document.getElementById("noResults");
+
+            let found = 0;
+
+            jobCards.forEach(function(card) {
+
+                const cardText = card.innerText.toLowerCase();
+
+                const keywordMatch =
+                    keyword === "" || cardText.includes(keyword);
+
+                const locationMatch =
+                    location === "" || cardText.includes(location);
+
+                if (keywordMatch && locationMatch) {
+                    card.style.display = "";
+                    found++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            noResults.style.display = found === 0 ? "block" : "none";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            document.getElementById("keyword").addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    searchJobs();
+                }
+            });
+
+            document.getElementById("location").addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    searchJobs();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+

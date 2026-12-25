@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | HireNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #EAF4F0;
+            color: #25352F;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(36, 75, 64, 0.10);
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #244B40;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #6A9A86;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #244B40;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #C9DDD3;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #FAFCFB;
+            color: #25352F;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #6A9A86;
+            box-shadow: 0 0 0 3px rgba(106, 154, 134, 0.12);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 14px 25px;
+            background: #244B40;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #6A9A86;
+        }
+
+        .back-btn {
+            padding: 14px 25px;
+            background: #EAF4F0;
+            color: #244B40;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .back-btn:hover {
+            background: #D8EAE1;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #FCE8E8;
+            color: #9B3030;
+            border-radius: 7px;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Post a New Job</h1>
+        <p>Find the right talent for your company with HireNexa.</p>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Job Title *</label>
+                <input type="text" name="job_title"
+                       placeholder="e.g. Python Developer" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Name *</label>
+                <input type="text" name="company_name"
+                       placeholder="Enter company name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Location *</label>
+                <input type="text" name="location"
+                       placeholder="e.g. Dehradun / Remote" required>
+            </div>
+
+            <div class="form-group">
+                <label>Salary *</label>
+                <input type="text" name="salary"
+                       placeholder="e.g. ₹20,000 - ₹30,000" required>
+            </div>
+
+            <div class="form-group">
+                <label>Job Type *</label>
+                <select name="job_type" required>
+                    <option value="">Select Job Type</option>
+                    <option value="full_time">Full Time</option>
+                    <option value="part_time">Part Time</option>
+                    <option value="internship">Internship</option>
+                    <option value="work_from_home">Work From Home</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Last Date to Apply *</label>
+                <input type="date" name="last_date" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Required Skills *</label>
+                <textarea name="skills"
+                    placeholder="e.g. Python, Django, HTML, CSS, SQL"
+                    required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Job Description *</label>
+                <textarea name="description"
+                    placeholder="Describe the job role and responsibilities..."
+                    required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Eligibility *</label>
+                <textarea name="eligibility"
+                    placeholder="e.g. Graduate / Diploma / Fresher / Experience"
+                    required></textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Publish Job</button>
+            <a href="{% url 'dashboard' %}" class="back-btn">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

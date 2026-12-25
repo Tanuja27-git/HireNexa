@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Resume | HireNexa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #090914;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #17172b;
+            border: 1px solid #7044b9;
+            border-radius: 15px;
+            padding: 35px;
+            width: 90%;
+            max-width: 480px;
+        }
+
+        h2 {
+            color: #c4b5fd;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #aaa7bd;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #121225;
+            color: white;
+            border: 1px solid #493078;
+            border-radius: 8px;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button {
+            background: #6d28d9;
+            color: white;
+        }
+
+        a {
+            background: #393052;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Your Resume ✏️</h2>
+
+    <p>Current Resume: {{ resume.resume_file.name }}</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Select Updated PDF Resume</label>
+
+        <input
+            type="file"
+            name="resume_file"
+            accept=".pdf,application/pdf"
+            required
+        >
+
+        <button type="submit">
+            Update Resume
+        </button>
+
+        <a href="{% url 'dashboard' %}">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
