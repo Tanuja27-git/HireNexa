@@ -53,3 +53,13 @@ HireNexa is a web-based recruitment platform developed using Python and Django. 
 Tanuja Singwal
 
 GitHub: https://github.com/Tanuja27-git
+## Website Screenshots
+
+### Home Page
+<img src="screenshots/home.png" width="800">
+
+### Home Page - Section 2
+<img src="screenshots/home2.png" width="800">
+
+### Home Page - Section 3
+<img src="screenshots/home3.png" width="800">
