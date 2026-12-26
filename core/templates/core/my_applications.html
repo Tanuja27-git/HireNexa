@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | HireNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f0f4fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b72;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1769d2;
+        }
+
+        p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .pending { color: #d18a00; }
+        .shortlisted { color: #168044; }
+        .rejected { color: #d12b36; }
+
+        .back {
+            color: #1769d2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Applications</h1>
+    <p>Track the status of your job applications.</p>
+
+    {% for application in applications %}
+
+    <div class="card">
+
+        <h2>{{ application.job.job_title }}</h2>
+
+        <p><strong>Company:</strong>
+            {{ application.job.company_name }}
+        </p>
+
+        <p><strong>Location:</strong>
+            {{ application.job.location }}
+        </p>
+
+        <p><strong>Applied On:</strong>
+            {{ application.applied_at|date:"d M Y" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status {{ application.status }}">
+                {{ application.get_status_display }}
+            </span>
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="card">
+        <h3>No Applications Yet!</h3>
+        <p>You have not applied for any jobs.</p>
+        <a href="{% url 'find_jobs' %}">Explore Jobs</a>
+    </div>
+
+    {% endfor %}
+
+    <a class="back" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | HireNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #F5FAF5;
+            color: #25352F;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #D5EADF;
+            box-shadow: 0 4px 12px rgba(36, 75, 64, 0.05);
+        }
+
+        h1 {
+            color: #245C3A;
+        }
+
+        h3 {
+            color: #367B4C;
+            margin-top: 25px;
+        }
+
+        p {
+            color: #668075;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #65A978;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #367B4C;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D5EADF;
+            border-radius: 7px;
+            margin-top: 10px;
+            resize: vertical;
+            font-size: 14px;
+        }
+
+        textarea:focus {
+            outline: 2px solid #B9E2C2;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #367B4C;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #244B40;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            background: #E1F3E5;
+            color: #245C3A;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <h1>{{ job.job_title }}</h1>
+
+        <p><strong>Company:</strong> {{ job.company_name }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Salary:</strong> {{ job.salary }}</p>
+        <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+        <p><strong>Required Skills:</strong> {{ job.skills }}</p>
+
+        <hr>
+
+        <h3>Job Description</h3>
+        <p>{{ job.description|linebreaks }}</p>
+
+        <h3>Eligibility</h3>
+        <p>{{ job.eligibility|linebreaks }}</p>
+
+        <p><strong>Last Date:</strong> {{ job.last_date }}</p>
+
+        {% if user.is_authenticated and user.profile.role == 'candidate' %}
+
+            <hr>
+
+            <h3>Apply for this Job</h3>
+
+            <form method="POST" action="{% url 'apply_job' job.id %}">
+
+                {% csrf_token %}
+
+                <label for="cover_letter">
+                    Cover Letter (Optional)
+                </label>
+
+                <textarea
+                    name="cover_letter"
+                    id="cover_letter"
+                    rows="5"
+                    placeholder="Write something about yourself and why you are suitable for this job..."></textarea>
+
+                <button type="submit" class="btn">
+                    Apply Now →
+                </button>
+
+            </form>
+
+        {% elif not user.is_authenticated %}
+
+            <p>Please login as a candidate to apply for this job.</p>
+
+            <a href="{% url 'login' %}" class="btn">
+                Login to Apply
+            </a>
+
+        {% endif %}
+
+        <br>
+
+        <a class="back" href="{% url 'find_jobs' %}">
+            ← Back to Jobs
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening | HireNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #EAF4F0;
+            color: #25352F;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1, h2, h3 {
+            color: #244B40;
+        }
+
+        .subtitle {
+            color: #53685E;
+            line-height: 1.7;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border: 1px solid #D5EADF;
+            box-shadow: 0 4px 12px rgba(36,75,64,0.05);
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rank {
+            background: #244B40;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        p {
+            color: #53685E;
+            line-height: 1.7;
+        }
+
+        .score-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #F0F8F3;
+            border-radius: 10px;
+        }
+
+        .score {
+            font-size: 34px;
+            font-weight: bold;
+            color: #26734D;
+        }
+
+        .progress {
+            width: 100%;
+            height: 13px;
+            background: #DDE8E0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #39845C;
+            border-radius: 20px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 20px;
+        }
+
+        .skill {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .matched {
+            background: #DDF2E3;
+            color: #245C3A;
+        }
+
+        .missing {
+            background: #FCE4E4;
+            color: #9B2525;
+        }
+
+        .status {
+            text-transform: capitalize;
+            font-weight: bold;
+        }
+
+        .resume-link {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #DDF2E3;
+            color: #245C3A;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 8px 8px 8px 0;
+        }
+
+        .resume-link:hover {
+            background: #C7E9D2;
+        }
+
+        .no-resume {
+            color: #9B2525;
+        }
+
+        select {
+            padding: 11px;
+            border: 1px solid #CCD9D0;
+            border-radius: 6px;
+            margin: 12px 8px 12px 0;
+            min-width: 150px;
+            background: white;
+        }
+
+        button {
+            padding: 11px 20px;
+            background: #244B40;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #6A9A86;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 7px;
+            margin: 15px 0;
+            background: #DDF2E3;
+            color: #245C3A;
+        }
+
+        .error {
+            background: #FCE4E4;
+            color: #9B2525;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            color: #244B40;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 18px;
+            }
+
+            select, button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Screening</h1>
+
+    <p class="subtitle">
+        Analyze candidate resumes, compare required skills
+        and identify the best matching candidates.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for application in applications %}
+
+    <div class="card">
+
+        <div class="top-row">
+
+            <h2>{{ application.job.job_title }}</h2>
+
+            <span class="rank">
+                Rank #{{ forloop.counter }}
+            </span>
+
+        </div>
+
+        <p>
+            <strong>Candidate:</strong>
+            {{ application.candidate.get_full_name|default:application.candidate.username }}
+        </p>
+
+        <p>
+            <strong>Username:</strong>
+            {{ application.candidate.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ application.candidate.email }}
+        </p>
+
+        <p>
+            <strong>Company:</strong>
+            {{ application.job.company_name }}
+        </p>
+
+        <p>
+            <strong>Applied On:</strong>
+            {{ application.applied_at|date:"d M Y" }}
+        </p>
+
+        <p>
+            <strong>Current Status:</strong>
+            <span class="status">
+                {{ application.get_status_display }}
+            </span>
+        </p>
+
+        <!-- AI MATCH SCORE -->
+
+        <div class="score-section">
+
+            <h3>Resume Skill Match Score</h3>
+
+            <div class="score">
+                {{ application.match_score }}%
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"
+                     style="width: {{ application.match_score }}%;">
+                </div>
+            </div>
+
+            <p>
+                <strong>{{ application.matched_skills|length }}</strong>
+                out of
+                <strong>{{ application.total_required_skills }}</strong>
+                required skills matched.
+            </p>
+
+        </div>
+
+        <!-- MATCHED SKILLS -->
+
+        <h3>Matched Skills</h3>
+
+        <div class="skills">
+
+            {% for skill in application.matched_skills %}
+
+                <span class="skill matched">
+                    ✓ {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <span>No matching skills found.</span>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- MISSING SKILLS -->
+
+        <h3>Missing Skills</h3>
+
+        <div class="skills">
+
+            {% for skill in application.missing_skills %}
+
+                <span class="skill missing">
+                    {{ skill }}
+                </span>
+
+            {% empty %}
+
+                <span>All required skills matched!</span>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- RESUME DOWNLOAD -->
+
+        <h3>Candidate Resume</h3>
+
+        {% if application.resume and application.resume.resume_file %}
+
+            <a class="resume-link"
+               href="{{ application.resume.resume_file.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                View Resume
+            </a>
+
+            <a class="resume-link"
+               href="{{ application.resume.resume_file.url }}"
+               download>
+                Download Resume
+            </a>
+
+        {% else %}
+
+            <p class="no-resume">
+                No resume attached.
+            </p>
+
+        {% endif %}
+
+        <!-- UPDATE STATUS -->
+
+        <form method="POST"
+              action="{% url 'update_application_status' application.id %}">
+
+            {% csrf_token %}
+
+            <label>
+                <strong>Update Candidate Status:</strong>
+            </label>
+
+            <br>
+
+            <select name="status" required>
+
+                <option value="pending"
+                    {% if application.status == 'pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="shortlisted"
+                    {% if application.status == 'shortlisted' %}selected{% endif %}>
+                    Shortlisted
+                </option>
+
+                <option value="rejected"
+                    {% if application.status == 'rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Update Status
+            </button>
+
+        </form>
+
+    </div>
+
+    {% empty %}
+
+    <div class="card empty">
+
+        <h3>No Applications Yet</h3>
+
+        <p>
+            When candidates apply for your jobs,
+            their applications will appear here.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+    <a class="back" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

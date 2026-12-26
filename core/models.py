@@ -3,6 +3,9 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
+
+# USER PROFILE MODEL
+
 class Profile(models.Model):
 
     ROLE_CHOICES = [
@@ -26,6 +29,11 @@ class Profile(models.Model):
         blank=True
     )
 
+    company_name = models.CharField(
+        max_length=150,
+        blank=True
+    )
+
     created_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -34,7 +42,7 @@ class Profile(models.Model):
         return f"{self.user.username} - {self.role}"
 
 
-# Resume Model
+# RESUME MODEL
 
 class Resume(models.Model):
 
@@ -56,7 +64,7 @@ class Resume(models.Model):
         return f"{self.user.username} Resume"
 
 
-# Job Model
+# JOB MODEL
 
 class Job(models.Model):
 
@@ -94,7 +102,60 @@ class Job(models.Model):
 
     last_date = models.DateField()
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
 
     def __str__(self):
-        return self.job_title
+        return f"{self.job_title} - {self.company_name}"
+
+
+# JOB APPLICATION MODEL
+
+class Application(models.Model):
+
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('shortlisted', 'Shortlisted'),
+        ('rejected', 'Rejected'),
+    ]
+
+    job = models.ForeignKey(
+        Job,
+        on_delete=models.CASCADE,
+        related_name='applications'
+    )
+
+    candidate = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='job_applications'
+    )
+
+    resume = models.ForeignKey(
+        Resume,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    cover_letter = models.TextField(
+        blank=True
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pending'
+    )
+
+    applied_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        unique_together = ('job', 'candidate')
+        ordering = ['-applied_at']
+
+    def __str__(self):
+        return f"{self.candidate.username} - {self.job.job_title}"

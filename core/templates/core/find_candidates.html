@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Candidates | HireNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f0f4fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b72;
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #1769d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #1769d2;
+        }
+
+        p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .back {
+            color: #1769d2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Find Candidates</h1>
+    <p>Discover potential candidates for your job openings.</p>
+
+    <form method="GET" class="search">
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search by name, username or email"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    {% for profile in candidates %}
+
+    <div class="card">
+
+        <h2>
+            {{ profile.user.get_full_name|default:profile.user.username }}
+        </h2>
+
+        <p>
+            <strong>Username:</strong>
+            {{ profile.user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ profile.user.email }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ profile.phone|default:"Not Provided" }}
+        </p>
+
+        <h3>Uploaded Resumes</h3>
+
+        {% for resume in profile.user.resumes.all %}
+
+            <p>
+                <a href="{{ resume.resume_file.url }}" target="_blank">
+                    View Resume
+                </a>
+            </p>
+
+        {% empty %}
+
+            <p>No resume uploaded.</p>
+
+        {% endfor %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="card">
+        <h3>No Candidates Found</h3>
+        <p>Try another search keyword.</p>
+    </div>
+
+    {% endfor %}
+
+    <a class="back" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job | HireNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4fa;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #173b72;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #16a085;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-top: 22px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #117864;
+        }
+
+        .back {
+            background: #64748b;
+            margin-left: 8px;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #e2f7e9;
+            color: #176b36;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Job</h1>
+    <p class="subtitle">Update your job details on HireNexa.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Job Title</label>
+        <input type="text" name="job_title"
+               value="{{ job.job_title }}" required>
+
+        <label>Company Name</label>
+        <input type="text" name="company_name"
+               value="{{ job.company_name }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ job.location }}" required>
+
+        <label>Salary</label>
+        <input type="text" name="salary"
+               value="{{ job.salary }}" required>
+
+        <label>Job Type</label>
+        <select name="job_type" required>
+            {% for value, label in job.JOB_TYPE_CHOICES %}
+                <option value="{{ value }}"
+                    {% if job.job_type == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Required Skills</label>
+        <textarea name="skills" required>{{ job.skills }}</textarea>
+
+        <label>Job Description</label>
+        <textarea name="description" required>{{ job.description }}</textarea>
+
+        <label>Eligibility</label>
+        <textarea name="eligibility" required>{{ job.eligibility }}</textarea>
+
+        <label>Last Date</label>
+        <input type="date" name="last_date"
+               value="{{ job.last_date|date:'Y-m-d' }}" required>
+
+        <button type="submit" class="btn">Update Job</button>
+
+        <a href="{% url 'my_jobs' %}" class="btn back">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

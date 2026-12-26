@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Jobs | HireNexa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f4fa;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b72;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .job-card h2 {
+            color: #1769d2;
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            margin: 9px 0;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #1769d2;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            margin: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #104fa5;
+        }
+
+        .edit-btn {
+            background: #16a085;
+        }
+
+        .edit-btn:hover {
+            background: #117864;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b52a37;
+        }
+
+        .actions {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #e2f7e9;
+            color: #176b36;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Posted Jobs</h1>
+    <p class="subtitle">Manage all the jobs posted by you on HireNexa.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if jobs %}
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+                <h2>{{ job.job_title }}</h2>
+
+                <p><strong>Company:</strong> {{ job.company_name }}</p>
+
+                <p><strong>Location:</strong> {{ job.location }}</p>
+
+                <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+                <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+
+                <p><strong>Skills:</strong> {{ job.skills }}</p>
+
+                <p><strong>Description:</strong> {{ job.description }}</p>
+
+                <p><strong>Eligibility:</strong> {{ job.eligibility }}</p>
+
+                <p><strong>Last Date:</strong> {{ job.last_date }}</p>
+
+                <p><strong>Posted On:</strong> {{ job.created_at|date:"d M Y" }}</p>
+
+                <div class="actions">
+
+                    <a href="{% url 'edit_job' job.id %}" class="btn edit-btn">
+                        Edit Job
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_job' job.id %}"
+                          style="display:inline;"
+                          onsubmit="return confirm('Are you sure you want to delete this job? Related applications will also be deleted.');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn delete-btn">
+                            Delete Job
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Jobs Posted Yet!</h3>
+            <p>Start posting jobs to find suitable candidates.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'post_job' %}" class="btn">+ Post New Job</a>
+
+    <a href="{% url 'dashboard' %}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

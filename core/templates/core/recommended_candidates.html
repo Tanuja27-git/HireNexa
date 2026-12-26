@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommended Candidates | HireNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #EAF4F0;
+            color: #244B40;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .back {
+            color: white;
+            background: #244B40;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .panel, .candidate {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        select {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #244B40;
+            color: white;
+            margin-top: 12px;
+        }
+
+        .candidate h2 {
+            margin-top: 0;
+        }
+
+        .score {
+            font-size: 25px;
+            font-weight: bold;
+            color: #16834B;
+        }
+
+        .bar {
+            height: 10px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 18px;
+        }
+
+        .fill {
+            height: 100%;
+            background: #16834B;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill {
+            background: #E4F3E9;
+            color: #17633C;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .missing {
+            background: #FCE8E8;
+            color: #A12C2C;
+        }
+
+        .resume {
+            display: inline-block;
+            margin-top: 15px;
+            color: #17633C;
+            font-weight: bold;
+        }
+
+        .status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>AI Recommended Candidates</h1>
+        <a href="{% url 'dashboard' %}" class="back">Dashboard</a>
+    </header>
+
+    <div class="panel">
+        <h2>Select a Job</h2>
+        <p>Choose a job to find the candidates with the best resume skill matches.</p>
+
+        <form method="GET">
+            <select name="job" required>
+                <option value="">-- Select Job --</option>
+
+                {% for job in jobs %}
+                    <option value="{{ job.id }}"
+                        {% if selected_job and selected_job.id == job.id %}selected{% endif %}>
+                        {{ job.job_title }} - {{ job.company_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br>
+            <button type="submit">Find Recommended Candidates</button>
+        </form>
+    </div>
+
+    {% if selected_job %}
+
+        <div class="panel">
+            <h2>{{ selected_job.job_title }}</h2>
+            <p>{{ selected_job.company_name }} | {{ selected_job.location }}</p>
+            <p><strong>Required Skills:</strong> {{ selected_job.skills }}</p>
+            <p><strong>Total Applicants:</strong> {{ applications|length }}</p>
+        </div>
+
+        {% for application in applications %}
+
+            <div class="candidate">
+
+                <h2>{{ forloop.counter }}. {{ application.candidate.first_name|default:application.candidate.username }}</h2>
+
+                <p><strong>Email:</strong> {{ application.candidate.email }}</p>
+
+                <p>AI Resume Match Score</p>
+                <div class="score">{{ application.match_score }}%</div>
+
+                <div class="bar">
+                    <div class="fill" style="width: {{ application.match_score }}%;"></div>
+                </div>
+
+                <h3>Matched Skills</h3>
+                <div class="skills">
+                    {% for skill in application.matched_skills %}
+                        <span class="skill">{{ skill }}</span>
+                    {% empty %}
+                        <span>No matching skills found.</span>
+                    {% endfor %}
+                </div>
+
+                <h3>Missing Skills</h3>
+                <div class="skills">
+                    {% for skill in application.missing_skills %}
+                        <span class="skill missing">{{ skill }}</span>
+                    {% empty %}
+                        <span>No missing skills.</span>
+                    {% endfor %}
+                </div>
+
+                {% if application.resume %}
+                    <a class="resume" href="{{ application.resume.resume_file.url }}" target="_blank">
+                        View Candidate Resume
+                    </a>
+                {% else %}
+                    <p>No resume attached.</p>
+                {% endif %}
+
+                <p class="status">
+                    Current Status: {{ application.get_status_display }}
+                </p>
+
+                <form method="POST" action="{% url 'update_application_status' application.id %}">
+                    {% csrf_token %}
+
+                    <select name="status" required>
+                        <option value="pending" {% if application.status == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="shortlisted" {% if application.status == 'shortlisted' %}selected{% endif %}>Shortlisted</option>
+                        <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                    </select>
+
+                    <button type="submit">Update Status</button>
+                </form>
+
+            </div>
+
+        {% empty %}
+
+            <div class="panel empty">
+                <h2>No Applications Yet</h2>
+                <p>No candidates have applied for this job.</p>
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+</div>
+</body>
+</html>

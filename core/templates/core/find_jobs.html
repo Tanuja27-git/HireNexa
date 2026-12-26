@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | HireNexa</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; padding: 30px 15px; background: #f0f4fa; }
+        .container { max-width: 1000px; margin: auto; }
+        h1 { color: #173b72; }
+        .search { display: flex; gap: 10px; margin: 25px 0; }
+        input { flex: 1; padding: 13px; border: 1px solid #ccd5e0; border-radius: 6px; }
+        button, .btn { padding: 12px 18px; background: #1769d2; color: white; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        .card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 10px; }
+        .card h2 { color: #1769d2; }
+        .card p { color: #444; line-height: 1.6; }
+        .empty { background: white; padding: 25px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Find Your Dream Job</h1>
+    <p>Explore opportunities with HireNexa.</p>
+
+    <form method="GET" class="search">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search job, company, skills or location">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for job in jobs %}
+    <div class="card">
+        <h2>{{ job.job_title }}</h2>
+        <p><strong>Company:</strong> {{ job.company_name }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Salary:</strong> {{ job.salary }}</p>
+        <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+        <p><strong>Skills:</strong> {{ job.skills }}</p>
+        <a class="btn" href="{% url 'job_detail' job.id %}">View Details</a>
+    </div>
+    {% empty %}
+    <div class="empty">
+        <h3>No jobs found.</h3>
+        <p>Try another search keyword.</p>
+    </div>
+    {% endfor %}
+
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>
