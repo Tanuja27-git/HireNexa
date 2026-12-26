@@ -63,3 +63,68 @@ GitHub: https://github.com/Tanuja27-git
 
 ### Home Page - Section 3
 <img src="screenshots/home3.png" width="800">
+
+## Project Screenshots
+
+
+## Application Screenshots
+
+### Home Page
+
+<p align="center">
+  <img src="screenshots/home.png" width="48%">
+  <img src="screenshots/home2.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/home3.png" width="48%">
+</p>
+
+### Login and Registration
+
+<p align="center">
+  <img src="screenshots/loginacc.png" width="48%">
+  <img src="screenshots/loginexitacc.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/register.png" width="48%">
+</p>
+
+### Candidate Dashboard
+
+<p align="center">
+  <img src="screenshots/candidate dashboard.png" width="48%">
+  <img src="screenshots/candidate dashboard 2.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/candidate dashboard3.png" width="48%">
+  <img src="screenshots/candidate dashboard 4.png" width="48%">
+</p>
+## Recruiter Dashboard
+
+<p align="center">
+  <img src="screenshots/req5.png" width="48%">
+  <img src="screenshots/req7.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/req8.png" width="48%">
+  <img src="screenshots/reqacc.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reqside.png" width="48%">
+  <img src="screenshots/reqside2.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reqside3.png" width="48%">
+  <img src="screenshots/reqside4.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="screenshots/reqside6.png" width="48%">
+</p>
+
